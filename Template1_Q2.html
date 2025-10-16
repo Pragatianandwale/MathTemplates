@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pythagorean Theorem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 50px;
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        .left-section {
+            flex: 1;
+        }
+        .right-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .formula-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .formula-title {
+            font-weight: 600;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .formula-line {
+            font-size: 18px;
+            margin: 12px 0;
+            color: #495057;
+        }
+        .arrow-down {
+            text-align: center;
+            font-size: 28px;
+            color: #6c757d;
+            margin: 12px 0;
+        }
+        .sup {
+            font-size: 14px;
+            vertical-align: super;
+        }
+        .triangle-diagram {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .triangle {
+            position: relative;
+            width: 280px;
+            height: 220px;
+        }
+        .triangle-side {
+            position: absolute;
+            background: #2c3e50;
+        }
+        .side-vertical {
+            width: 4px;
+            height: 160px;
+            left: 60px;
+            top: 30px;
+        }
+        .side-horizontal {
+            width: 220px;
+            height: 4px;
+            left: 60px;
+            top: 190px;
+        }
+        .side-hypotenuse {
+            width: 4px;
+            height: 270px;
+            left: 180px;
+            top: 30px;
+            transform: rotate(36.87deg);
+            transform-origin: top left;
+        }
+        .vertex {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+        }
+        .vertex-a {
+            background: #ff6b6b;
+            left: 43px;
+            top: 10px;
+        }
+        .vertex-b {
+            background: #4ecdc4;
+            left: 43px;
+            top: 175px;
+        }
+        .vertex-c {
+            background: #95e1d3;
+            left: 263px;
+            top: 175px;
+        }
+        .side-label {
+            position: absolute;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+        }
+        .label-height {
+            background: #3498db;
+            left: 15px;
+            top: 100px;
+        }
+        .label-base {
+            background: #9b59b6;
+            left: 145px;
+            top: 205px;
+        }
+        .label-hypotenuse {
+            background: #e74c3c;
+            left: 185px;
+            top: 95px;
+        }
+        .info-box {
+            background: #212529;
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        .info-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .info-text {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        .fraction-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .fraction-num {
+            padding: 8px 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+        .fraction-den {
+            padding: 8px 20px;
+        }
+        .plus-sign {
+            font-size: 32px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .result-box {
+            background: #10b981;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin: 30px auto;
+            display: inline-block;
+        }
+        .equals {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">Find the hypotenuse of a right triangle if base = 6 cm and height = 8 cm.</div>
+        
+        <div class="content-wrapper">
+            <div class="left-section">
+                <div class="formula-box">
+                    <div class="formula-title">Formula: c<span class="sup">2</span> = a<span class="sup">2</span> + b<span class="sup">2</span></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="formula-line">Substitute: c<span class="sup">2</span> = 6<span class="sup">2</span> + 8<span class="sup">2</span></div>
+                    <div class="formula-line">c<span class="sup">2</span> = 36 + 64</div>
+                    <div class="formula-line">c<span class="sup">2</span> = 100</div>
+                    <div class="formula-line">c = √100 = 10 cm</div>
+                </div>
+
+                <div class="fraction-section">
+                    <div class="fraction">
+                        <div class="fraction-num">6<span class="sup">2</span></div>
+                        <div class="fraction-den">36</div>
+                    </div>
+                    
+                    <div class="plus-sign">+</div>
+                    
+                    <div class="fraction">
+                        <div class="fraction-num">8<span class="sup">2</span></div>
+                        <div class="fraction-den">64</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <span class="equals">=</span>
+                    <div class="result-box">10 cm</div>
+                </div>
+            </div>
+
+            <div class="right-section">
+                <div class="triangle-diagram">
+                    <div class="triangle">
+                        <div class="triangle-side side-vertical"></div>
+                        <div class="triangle-side side-horizontal"></div>
+                        <div class="triangle-side side-hypotenuse"></div>
+                        
+                        <div class="vertex vertex-a">A</div>
+                        <div class="vertex vertex-b">B</div>
+                        <div class="vertex vertex-c">C</div>
+                        
+                        <div class="side-label label-height">8 cm</div>
+                        <div class="side-label label-base">6 cm</div>
+                        <div class="side-label label-hypotenuse">10 cm</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-title">Hypotenuse<span class="sup">2</span> = Base<span class="sup">2</span> + Height<span class="sup">2</span></div>
+                    <div class="info-text">c = √(6<span class="sup">2</span> + 8<span class="sup">2</span>) = 10</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
